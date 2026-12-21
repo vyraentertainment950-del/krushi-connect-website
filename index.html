@@ -201,7 +201,7 @@
       <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close">×</button></form>
       <div class="eyebrow eyebrow-dark" data-t="accountEyebrow">KRUSHI CONNECT ACCOUNT</div>
       <h2 id="auth-title" data-t="signInTitle">Sign in or register</h2>
-      <div class="auth-tabs">
+      <div id="auth-tabs" class="auth-tabs">
         <button id="auth-tab-login" class="auth-tab active" type="button" data-auth-mode="login" data-t="signInTab">Sign in</button>
         <button id="auth-tab-register" class="auth-tab" type="button" data-auth-mode="register" data-t="registerTab">Register</button>
       </div>
@@ -215,12 +215,14 @@
           <label data-role-fields="buyer" hidden><span data-t="company">Company name</span><input name="company_name" autocomplete="organization" /></label>
           <label data-role-fields="buyer" hidden><span data-t="country">Country</span><input name="country" autocomplete="country-name" /></label>
         </div>
-        <label><span data-t="emailLabel">Email</span><input name="email" type="email" autocomplete="email" required /></label>
-        <label><span data-t="passwordLabel">Password</span><input name="password" type="password" minlength="8" autocomplete="current-password" required /></label>
+        <label id="email-field"><span data-t="emailLabel">Email</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label id="password-field"><span id="password-label" data-t="passwordLabel">Password</span><input name="password" type="password" minlength="8" autocomplete="current-password" required /></label>
+        <button id="forgot-password" class="password-reset-link" type="button" data-t="forgotPassword">Forgot password?</button>
+        <button id="auth-back-login" class="password-reset-link" type="button" data-t="backToSignIn" hidden>Back to sign in</button>
         <p id="auth-message" class="auth-message" role="status"></p>
         <button id="auth-submit" class="button button-dark auth-submit" type="submit" data-t="signIn">Sign in</button>
       </form>
-      <p class="auth-footnote" data-t="approvalNote">New accounts are reviewed by the KRUSHI CONNECT admin before marketplace access.</p>
+      <p id="auth-footnote" class="auth-footnote" data-t="approvalNote">New accounts are reviewed by the KRUSHI CONNECT admin before marketplace access.</p>
     </dialog>
     <script src="./config.js"></script>
     <script src="./app.js" defer></script>

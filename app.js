@@ -35,6 +35,15 @@ const copy = {
     navMarket: 'Marketplace', navHow: 'How it works', navExplore: 'Explore crops',
     adminNav: 'Admin', signIn: 'Sign in / Register', signOut: 'Sign out', signInTitle: 'Sign in or register',
     signInTab: 'Sign in', registerTab: 'Register', accountEyebrow: 'KRUSHI CONNECT ACCOUNT',
+    forgotPassword: 'Forgot password?', backToSignIn: 'Back to sign in',
+    resetTitle: 'Reset your password', resetAction: 'Send reset link',
+    resetSent: 'If an account exists for that email, a password reset link is on its way.',
+    resetFootnote: 'Enter the email address linked to your account.',
+    recoveryTitle: 'Choose a new password', recoveryAction: 'Update password',
+    recoveryPrompt: 'Enter a new password for your account.',
+    recoveryFootnote: 'Use at least 8 characters.', newPassword: 'New password',
+    passwordUpdated: 'Password updated. Sign in with your new password.',
+    recoveryInvalid: 'This password reset link is invalid or expired. Request a new one.',
     accountType: 'I am a', farmerOption: 'Farmer', buyerOption: 'Buyer', fullName: 'Full name',
     mobile: 'Mobile number with country code', district: 'District', farmDetails: 'Farm details',
     company: 'Company name', country: 'Country', emailLabel: 'Email', passwordLabel: 'Password',
@@ -85,6 +94,15 @@ const copy = {
     navMarket: 'ಮಾರುಕಟ್ಟೆ', navHow: 'ವಿಧಾನ', navExplore: 'ಬೆಳೆಗಳನ್ನು ನೋಡಿ',
     adminNav: 'ನಿರ್ವಾಹಕ', signIn: 'ಪ್ರವೇಶ / ನೋಂದಣಿ', signOut: 'ನಿರ್ಗಮಿಸಿ', signInTitle: 'ಪ್ರವೇಶಿಸಿ ಅಥವಾ ನೋಂದಾಯಿಸಿ',
     signInTab: 'ಪ್ರವೇಶ', registerTab: 'ನೋಂದಣಿ', accountEyebrow: 'ಕೃಷಿ ಕನೆಕ್ಟ್ ಖಾತೆ',
+    forgotPassword: 'ಗುಪ್ತಪದ ಮರೆತಿರಾ?', backToSignIn: 'ಪ್ರವೇಶಕ್ಕೆ ಹಿಂತಿರುಗಿ',
+    resetTitle: 'ಗುಪ್ತಪದ ಮರುಹೊಂದಿಸಿ', resetAction: 'ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಕಳುಹಿಸಿ',
+    resetSent: 'ಈ ಇಮೇಲ್‌ಗೆ ಖಾತೆ ಇದ್ದರೆ, ಗುಪ್ತಪದ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಕಳುಹಿಸಲಾಗಿದೆ.',
+    resetFootnote: 'ನಿಮ್ಮ ಖಾತೆಗೆ ಜೋಡಿಸಿದ ಇಮೇಲ್ ನಮೂದಿಸಿ.',
+    recoveryTitle: 'ಹೊಸ ಗುಪ್ತಪದ ಆಯ್ಕೆಮಾಡಿ', recoveryAction: 'ಗುಪ್ತಪದ ನವೀಕರಿಸಿ',
+    recoveryPrompt: 'ನಿಮ್ಮ ಖಾತೆಗೆ ಹೊಸ ಗುಪ್ತಪದ ನಮೂದಿಸಿ.',
+    recoveryFootnote: 'ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳನ್ನು ಬಳಸಿ.', newPassword: 'ಹೊಸ ಗುಪ್ತಪದ',
+    passwordUpdated: 'ಗುಪ್ತಪದ ನವೀಕರಿಸಲಾಗಿದೆ. ಹೊಸ ಗುಪ್ತಪದದಿಂದ ಪ್ರವೇಶಿಸಿ.',
+    recoveryInvalid: 'ಈ ಮರುಹೊಂದಿಸುವ ಲಿಂಕ್ ಅಮಾನ್ಯವಾಗಿದೆ ಅಥವಾ ಅವಧಿ ಮುಗಿದಿದೆ. ಹೊಸ ಲಿಂಕ್ ಪಡೆಯಿರಿ.',
     accountType: 'ನಾನು', farmerOption: 'ರೈತ', buyerOption: 'ಖರೀದಿದಾರ', fullName: 'ಪೂರ್ಣ ಹೆಸರು',
     mobile: 'ದೇಶ ಕೋಡ್ ಸಹಿತ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ', district: 'ಜಿಲ್ಲೆ', farmDetails: 'ಕೃಷಿ ವಿವರಗಳು',
     company: 'ಕಂಪನಿ ಹೆಸರು', country: 'ದೇಶ', emailLabel: 'ಇಮೇಲ್', passwordLabel: 'ಗುಪ್ತಪದ',
@@ -244,6 +262,21 @@ async function authenticate(mode, details) {
   const next = sessionFromResponse(result);
   saveSession(next);
   return next;
+}
+
+async function sendPasswordReset(email) {
+  requireBackend();
+  const redirectTo = new URL(window.location.pathname, window.location.origin).href;
+  const url = `${backend.supabaseUrl.replace(/\/$/, '')}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`;
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { apikey: backend.anonKey, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email }),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(result?.msg || result?.message || result?.error_description || 'Could not send a password reset link.');
+  }
 }
 
 function emojiFor(cropName) {
@@ -467,6 +500,9 @@ function render() {
 function setLanguage(nextLanguage) {
   language = nextLanguage;
   document.documentElement.lang = language;
+  const authMode = $('#auth-form').dataset.mode;
+  const authMessage = $('#auth-message').textContent;
+  const authMessageIsError = $('#auth-message').classList.contains('error');
   document.querySelectorAll('[data-t]').forEach((element) => {
     const value = copy[language][element.dataset.t];
     if (value) element.innerHTML = value;
@@ -476,6 +512,10 @@ function setLanguage(nextLanguage) {
     if (value) element.placeholder = value;
   });
   $('#language-toggle').textContent = language === 'en' ? 'ಕನ್ನಡ' : 'English';
+  if (authMode) {
+    setAuthMode(authMode);
+    showAuthMessage(authMessage, authMessageIsError);
+  }
   render();
   setAccountUI();
   if (profile?.role === 'admin') renderAdminPanel();
@@ -500,21 +540,64 @@ function showAdminMessage(message, isError = false) {
 
 function setAuthMode(mode) {
   const registering = mode === 'register';
+  const resetting = mode === 'reset-request';
+  const recovering = mode === 'recovery';
+  const changingPassword = resetting || recovering;
   $('#auth-form').dataset.mode = mode;
   $('#registration-fields').hidden = !registering;
+  $('#auth-tabs').hidden = changingPassword;
+  $('#email-field').hidden = recovering;
+  $('#auth-form [name="email"]').required = !recovering;
+  $('#password-field').hidden = resetting;
+  $('#auth-form [name="password"]').required = !resetting;
+  $('#forgot-password').hidden = mode !== 'login';
+  $('#auth-back-login').hidden = mode !== 'reset-request';
   $('#auth-tab-login').classList.toggle('active', !registering);
   $('#auth-tab-register').classList.toggle('active', registering);
-  $('#auth-submit').textContent = registering ? t('registerAction') : t('signInTab');
-  $('#auth-title').textContent = t(registering ? 'registerTab' : 'signInTitle');
+  $('#auth-submit').textContent = registering
+    ? t('registerAction')
+    : resetting
+      ? t('resetAction')
+      : recovering
+        ? t('recoveryAction')
+        : t('signInTab');
+  $('#auth-title').textContent = t(registering ? 'registerTab' : resetting ? 'resetTitle' : recovering ? 'recoveryTitle' : 'signInTitle');
+  $('#password-label').textContent = t(recovering ? 'newPassword' : 'passwordLabel');
+  $('#auth-footnote').textContent = t(resetting ? 'resetFootnote' : recovering ? 'recoveryFootnote' : 'approvalNote');
   $('#auth-form [name="full_name"]').required = registering;
   $('#auth-form [name="mobile"]').required = registering;
-  $('#auth-form [name="password"]').autocomplete = registering ? 'new-password' : 'current-password';
+  $('#auth-form [name="password"]').autocomplete = registering || recovering ? 'new-password' : 'current-password';
   document.querySelectorAll('[data-role-fields]').forEach((field) => {
     const visible = registering && field.dataset.roleFields === $('#auth-form [name="role"]').value;
     field.hidden = !visible;
   });
   showAuthMessage(backendConfigured ? '' : t('connectRequired'), !backendConfigured);
   $('#auth-submit').disabled = !backendConfigured;
+}
+
+function restorePasswordRecovery() {
+  const params = new URLSearchParams(window.location.hash.slice(1));
+  const isRecovery = params.get('type') === 'recovery';
+  const hasAuthError = params.has('error');
+  if (!isRecovery && !hasAuthError) return false;
+  const accessToken = params.get('access_token');
+  const refreshToken = params.get('refresh_token');
+  history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+  if (hasAuthError || !accessToken) {
+    setAuthMode('reset-request');
+    $('#auth-dialog').showModal();
+    showAuthMessage(params.get('error_description') || t('recoveryInvalid'), true);
+    return true;
+  }
+  saveSession({
+    access_token: accessToken,
+    refresh_token: refreshToken,
+    expires_in: Number(params.get('expires_in') || 3600),
+  });
+  setAuthMode('recovery');
+  $('#auth-dialog').showModal();
+  showAuthMessage(t('recoveryPrompt'));
+  return true;
 }
 
 function openAuthDialog(mode = 'login') {
@@ -548,6 +631,7 @@ async function bootstrap() {
     render();
     return;
   }
+  if (restorePasswordRecovery()) return;
   try {
     session = JSON.parse(sessionStorage.getItem(sessionKey) || 'null');
     if (session?.expires_at && session.expires_at <= Math.floor(Date.now() / 1000) + 60) await refreshSession();
@@ -599,6 +683,14 @@ $('#language-toggle').addEventListener('click', () => setLanguage(language === '
 $('#auth-open').addEventListener('click', () => openAuthDialog('login'));
 $('#auth-tab-login').addEventListener('click', () => setAuthMode('login'));
 $('#auth-tab-register').addEventListener('click', () => setAuthMode('register'));
+$('#forgot-password').addEventListener('click', () => {
+  setAuthMode('reset-request');
+  showAuthMessage('');
+});
+$('#auth-back-login').addEventListener('click', () => {
+  setAuthMode('login');
+  showAuthMessage('');
+});
 $('#auth-form [name="role"]').addEventListener('change', () => setAuthMode($('#auth-form').dataset.mode));
 $('#sign-out').addEventListener('click', () => {
   void (async () => {
@@ -630,10 +722,29 @@ $('#auth-form').addEventListener('submit', async (event) => {
     return;
   }
   const fields = new FormData(event.currentTarget);
-  const registering = event.currentTarget.dataset.mode === 'register';
+  const mode = event.currentTarget.dataset.mode;
+  const registering = mode === 'register';
   $('#auth-submit').disabled = true;
   showAuthMessage('');
   try {
+    if (mode === 'reset-request') {
+      await sendPasswordReset(String(fields.get('email')).trim());
+      showAuthMessage(t('resetSent'));
+      return;
+    }
+    if (mode === 'recovery') {
+      await apiFetch('/auth/v1/user', {
+        method: 'PUT',
+        body: JSON.stringify({ password: String(fields.get('password')) }),
+      });
+      saveSession(null);
+      profile = null;
+      setAccountUI();
+      render();
+      setAuthMode('login');
+      showAuthMessage(t('passwordUpdated'));
+      return;
+    }
     const value = await authenticate(registering ? 'register' : 'login', {
       email: String(fields.get('email')).trim(),
       password: String(fields.get('password')),

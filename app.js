@@ -76,7 +76,14 @@ const copy = {
     priceLabel: 'Expected price (INR per tonne)', harvestLabel: 'Harvest date',
     destinationsLabel: 'Export destinations (comma separated)', destinationLabel: 'Destination country',
     submitDemo: 'Submit crop for review', submitNeed: 'Post buyer request', cancel: 'Cancel',
-    emptyTitle: 'No matches found yet', emptyText: 'Try another search or adjust your filters.',
+    emptyCropsTitle: 'No available crops yet',
+    emptyCropsText: 'Farmer listings will appear here after they are submitted and approved.',
+    emptyNeedsTitle: 'No open buyer needs yet',
+    emptyNeedsText: 'Buyer requests will appear when buyers post their crop requirements.',
+    emptyMatchesTitle: 'No smart matches yet',
+    emptyMatchesText: 'Matches appear when an available crop fits an open buyer request.',
+    emptyFilteredTitle: 'No results found',
+    emptyFilteredText: 'Try a different search or crop filter.',
     howEyebrow: 'FROM FARM TO FARAWAY', howTitle: 'A clearer path to <em>export.</em>',
     stepOneTitle: 'Farmers list produce', stepOneText: 'Share crop photos, quality, quantity, harvest date, price and export destinations.',
     stepTwoTitle: 'Buyers post requirements', stepTwoText: 'International buyers share the crops, grades, volumes and countries they need.',
@@ -135,7 +142,14 @@ const copy = {
     priceLabel: 'ನಿರೀಕ್ಷಿತ ಬೆಲೆ (ಟನ್‌ಗೆ INR)', harvestLabel: 'ಕೊಯ್ಲು ದಿನಾಂಕ',
     destinationsLabel: 'ರಫ್ತು ದೇಶಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ)', destinationLabel: 'ಗಮ್ಯ ದೇಶ',
     submitDemo: 'ಪರಿಶೀಲನೆಗೆ ಬೆಳೆ ಸಲ್ಲಿಸಿ', submitNeed: 'ಖರೀದಿ ಬೇಡಿಕೆ ಪ್ರಕಟಿಸಿ', cancel: 'ರದ್ದುಮಾಡಿ',
-    emptyTitle: 'ಇನ್ನೂ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ', emptyText: 'ಮತ್ತೆ ಹುಡುಕಿ ಅಥವಾ ಫಿಲ್ಟರ್ ಬದಲಿಸಿ.',
+    emptyCropsTitle: 'ಇನ್ನೂ ಲಭ್ಯ ಬೆಳೆಗಳಿಲ್ಲ',
+    emptyCropsText: 'ರೈತರು ಬೆಳೆ ಸೇರಿಸಿ ನಿರ್ವಾಹಕರು ಅನುಮೋದಿಸಿದ ನಂತರ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.',
+    emptyNeedsTitle: 'ಇನ್ನೂ ಖರೀದಿ ಬೇಡಿಕೆಗಳಿಲ್ಲ',
+    emptyNeedsText: 'ಖರೀದಿದಾರರು ಬೆಳೆ ಬೇಡಿಕೆ ಸೇರಿಸಿದಾಗ ಇಲ್ಲಿ ಕಾಣುತ್ತದೆ.',
+    emptyMatchesTitle: 'ಇನ್ನೂ ಸ್ಮಾರ್ಟ್ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ',
+    emptyMatchesText: 'ಲಭ್ಯ ಬೆಳೆ ಮತ್ತು ತೆರೆದ ಖರೀದಿ ಬೇಡಿಕೆ ಹೊಂದಿದಾಗ ಹೊಂದಾಣಿಕೆ ಕಾಣುತ್ತದೆ.',
+    emptyFilteredTitle: 'ಫಲಿತಾಂಶಗಳು ಕಂಡುಬಂದಿಲ್ಲ',
+    emptyFilteredText: 'ಬೇರೆ ಹುಡುಕಾಟ ಅಥವಾ ಬೆಳೆ ಫಿಲ್ಟರ್ ಪ್ರಯತ್ನಿಸಿ.',
     howEyebrow: 'ಹೊಲದಿಂದ ದೂರದ ಮಾರುಕಟ್ಟೆಗೆ', howTitle: 'ರಫ್ತಿಗೆ <em>ಸ್ಪಷ್ಟ ದಾರಿ.</em>',
     stepOneTitle: 'ರೈತರು ಬೆಳೆ ಸೇರಿಸುತ್ತಾರೆ', stepOneText: 'ಬೆಳೆ ಚಿತ್ರ, ಗುಣಮಟ್ಟ, ಪ್ರಮಾಣ, ಕೊಯ್ಲು ದಿನಾಂಕ, ಬೆಲೆ ಮತ್ತು ರಫ್ತು ದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.',
     stepTwoTitle: 'ಖರೀದಿದಾರರು ಬೇಡಿಕೆ ನೀಡುತ್ತಾರೆ', stepTwoText: 'ಬೇಕಾದ ಬೆಳೆ, ದರ್ಜೆ, ಪ್ರಮಾಣ ಮತ್ತು ದೇಶವನ್ನು ಅಂತರರಾಷ್ಟ್ರೀಯ ಖರೀದಿದಾರರು ತಿಳಿಸುತ್ತಾರೆ.',
@@ -339,9 +353,7 @@ async function loadLiveData() {
   const [listingRows, requirementRows, matchRows] = await Promise.all([
     rest('crop_listings', 'select=*&status=eq.approved&order=created_at.desc'),
     rest('buyer_requirements', 'select=*&status=eq.open&order=created_at.desc'),
-    profile.approval_status === 'approved'
-      ? rest('matching_opportunities', 'select=*&order=match_score.desc')
-      : Promise.resolve([]),
+    rest('matching_opportunities', 'select=*&order=match_score.desc'),
   ]);
   cropsData = listingRows.map(mapListing);
   needsData = requirementRows.map(mapRequirement);
@@ -486,6 +498,17 @@ function render() {
   $('#market-list').innerHTML = items.join('');
   $('#market-list').hidden = items.length === 0;
   $('#empty-state').hidden = items.length !== 0;
+  const emptyPrefix = activeView === 'crops' ? 'emptyCrops' : activeView === 'needs' ? 'emptyNeeds' : 'emptyMatches';
+  const hasSourceItems = activeView === 'crops'
+    ? cropsData.length > 0
+    : activeView === 'needs'
+      ? needsData.length > 0
+      : getMatches().length > 0;
+  const isFilteredEmpty = items.length === 0 && hasSourceItems
+    && (searchText || (activeView === 'crops' && selectedCrop !== 'all'));
+  const emptyCopy = isFilteredEmpty ? 'emptyFiltered' : emptyPrefix;
+  $('#empty-state b').textContent = t(`${emptyCopy}Title`);
+  $('#empty-state p').textContent = t(`${emptyCopy}Text`);
   $('#match-count').textContent = String(getMatches().length);
   document.querySelectorAll('.tab').forEach((tab) => {
     const selected = tab.dataset.view === activeView;

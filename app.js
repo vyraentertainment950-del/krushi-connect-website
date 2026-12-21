@@ -46,8 +46,7 @@ const copy = {
     adminOnly: 'Administrator only', pendingAccounts: 'Pending registrations', pendingCrops: 'Crop listings to review',
     noPendingAccounts: 'No registrations waiting for review.', noPendingCrops: 'No crop listings waiting for review.',
     farmerOwner: 'Farmer account', buyerOwner: 'Buyer account', approve: 'Approve', reject: 'Reject',
-    reviewSaved: 'Review saved.', loginRequired: 'Sign in to use your approved account.',
-    pendingApproval: 'Your account is pending administrator approval.',
+    reviewSaved: 'Review saved.', pendingApproval: 'Your account is pending administrator approval.',
     heroEyebrow: 'KARNATAKA HARVESTS, GLOBAL MARKETS',
     heroTitle: 'Good harvests<br>deserve <em>the world.</em>',
     heroText: 'A trusted connection between Karnataka farmers and international buyers. Find the right crop, quality, quantity, and destination — all in one place.',
@@ -67,7 +66,6 @@ const copy = {
     destinationsLabel: 'Export destinations (comma separated)', destinationLabel: 'Destination country',
     submitDemo: 'Add demo crop', submitNeed: 'Add demo requirement', cancel: 'Cancel',
     emptyTitle: 'No matches found yet', emptyText: 'Try another search or add a demo crop or buyer need.',
-    demoNote: 'This is a live preview with sample data. Demo form submissions are temporary and do not reach the KRUSHI CONNECT team.',
     howEyebrow: 'FROM FARM TO FARAWAY', howTitle: 'A clearer path to <em>export.</em>',
     stepOneTitle: 'Farmers list produce', stepOneText: 'Share crop photos, quality, quantity, harvest date, price and export destinations.',
     stepTwoTitle: 'Buyers post requirements', stepTwoText: 'International buyers share the crops, grades, volumes and countries they need.',
@@ -96,8 +94,7 @@ const copy = {
     adminOnly: 'ನಿರ್ವಾಹಕರಿಗೆ ಮಾತ್ರ', pendingAccounts: 'ಪರಿಶೀಲನೆಗೆ ಬಾಕಿ ಖಾತೆಗಳು', pendingCrops: 'ಪರಿಶೀಲಿಸಬೇಕಾದ ಬೆಳೆಗಳು',
     noPendingAccounts: 'ಪರಿಶೀಲನೆಗೆ ಖಾತೆಗಳಿಲ್ಲ.', noPendingCrops: 'ಪರಿಶೀಲನೆಗೆ ಬೆಳೆಗಳಿಲ್ಲ.',
     farmerOwner: 'ರೈತ ಖಾತೆ', buyerOwner: 'ಖರೀದಿದಾರ ಖಾತೆ', approve: 'ಅನುಮೋದಿಸಿ', reject: 'ತಿರಸ್ಕರಿಸಿ',
-    reviewSaved: 'ಪರಿಶೀಲನೆ ಉಳಿಸಲಾಗಿದೆ.', loginRequired: 'ನಿಮ್ಮ ಅನುಮೋದಿತ ಖಾತೆಯಿಂದ ಪ್ರವೇಶಿಸಿ.',
-    pendingApproval: 'ನಿಮ್ಮ ಖಾತೆ ನಿರ್ವಾಹಕರ ಅನುಮೋದನೆಗೆ ಬಾಕಿಯಿದೆ.',
+    reviewSaved: 'ಪರಿಶೀಲನೆ ಉಳಿಸಲಾಗಿದೆ.', pendingApproval: 'ನಿಮ್ಮ ಖಾತೆ ನಿರ್ವಾಹಕರ ಅನುಮೋದನೆಗೆ ಬಾಕಿಯಿದೆ.',
     heroEyebrow: 'ಕರ್ನಾಟಕದ ಬೆಳೆಗಳು, ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆ',
     heroTitle: 'ಉತ್ತಮ ಫಸಲಿಗೆ<br><em>ಜಗತ್ತಿನ ಮಾರುಕಟ್ಟೆ.</em>',
     heroText: 'ಕರ್ನಾಟಕದ ರೈತರು ಮತ್ತು ಅಂತರರಾಷ್ಟ್ರೀಯ ಖರೀದಿದಾರರನ್ನು ಜೋಡಿಸುವ ವಿಶ್ವಾಸಾರ್ಹ ವೇದಿಕೆ. ಬೆಳೆ, ಗುಣಮಟ್ಟ, ಪ್ರಮಾಣ ಮತ್ತು ಗಮ್ಯಸ್ಥಾನವನ್ನು ಒಂದೇ ಕಡೆ ಹುಡುಕಿ.',
@@ -117,7 +114,6 @@ const copy = {
     destinationsLabel: 'ರಫ್ತು ದೇಶಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ)', destinationLabel: 'ಗಮ್ಯ ದೇಶ',
     submitDemo: 'ಮಾದರಿ ಬೆಳೆ ಸೇರಿಸಿ', submitNeed: 'ಮಾದರಿ ಬೇಡಿಕೆ ಸೇರಿಸಿ', cancel: 'ರದ್ದುಮಾಡಿ',
     emptyTitle: 'ಇನ್ನೂ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ', emptyText: 'ಮತ್ತೊಂದು ಹುಡುಕಾಟ ಮಾಡಿ ಅಥವಾ ಮಾದರಿ ಬೆಳೆ/ಬೇಡಿಕೆ ಸೇರಿಸಿ.',
-    demoNote: 'ಇದು ಮಾದರಿ ಮಾಹಿತಿಯ ಪೂರ್ವವೀಕ್ಷಣೆ. ನಮೂನೆಗಳು ತಾತ್ಕಾಲಿಕ; KRUSHI CONNECT ತಂಡಕ್ಕೆ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.',
     howEyebrow: 'ಹೊಲದಿಂದ ದೂರದ ಮಾರುಕಟ್ಟೆಗೆ', howTitle: 'ರಫ್ತಿಗೆ <em>ಸ್ಪಷ್ಟ ದಾರಿ.</em>',
     stepOneTitle: 'ರೈತರು ಬೆಳೆ ಸೇರಿಸುತ್ತಾರೆ', stepOneText: 'ಬೆಳೆ ಚಿತ್ರ, ಗುಣಮಟ್ಟ, ಪ್ರಮಾಣ, ಕೊಯ್ಲು ದಿನಾಂಕ, ಬೆಲೆ ಮತ್ತು ರಫ್ತು ದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.',
     stepTwoTitle: 'ಖರೀದಿದಾರರು ಬೇಡಿಕೆ ನೀಡುತ್ತಾರೆ', stepTwoText: 'ಬೇಕಾದ ಬೆಳೆ, ದರ್ಜೆ, ಪ್ರಮಾಣ ಮತ್ತು ದೇಶವನ್ನು ಅಂತರರಾಷ್ಟ್ರೀಯ ಖರೀದಿದಾರರು ತಿಳಿಸುತ್ತಾರೆ.',
@@ -356,11 +352,6 @@ function setAccountUI() {
     || !['buyer', 'admin'].includes(profile.role);
   document.querySelectorAll('[data-admin-only]').forEach((field) => { field.hidden = !isAdmin; });
   if (isAdmin) populateAccountSelectors();
-  const note = $('.demo-note span:last-child');
-  if (!backendConfigured) note.textContent = t('demoNote');
-  else if (!profile) note.textContent = t('loginRequired');
-  else if (profile.approval_status !== 'approved') note.textContent = t('pendingApproval');
-  else note.textContent = `Live Supabase data · ${profile.role}`;
 }
 
 function populateAccountSelectors() {

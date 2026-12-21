@@ -128,8 +128,6 @@ h2 em { color: var(--leaf); }
 .empty-state > span { display: block; margin-bottom: 10px; font-size: 26px; }
 .empty-state b { color: var(--forest); font-size: 14px; }
 .empty-state p { margin-bottom: 0; font-size: 11px; }
-.demo-note { min-height: 41px; padding: 10px 20px; display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--line); color: #7f887f; background: #fafaf4; font-size: 9px; line-height: 1.5; }
-.demo-note span:first-child { color: var(--leaf); font-size: 14px; }
 .inline-form { margin: 18px 19px 0; padding: 17px; border: 1px solid #dfe7d8; border-radius: 9px; background: #f7f8f0; }
 .form-intro { margin-bottom: 14px; display: flex; justify-content: space-between; gap: 10px; color: var(--forest); font-size: 12px; }
 .form-intro span { color: #8a928b; font-size: 9px; font-weight: 500; }

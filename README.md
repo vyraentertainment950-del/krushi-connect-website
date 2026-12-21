@@ -1,2 +1,13 @@
-# krushi-connect-website
-Public KRUSHI CONNECT website for Karnataka farmers and international buyers
+# KRUSHI CONNECT website
+
+Public English/Kannada marketplace website connecting Karnataka farmers and international buyers. The Android app and backend source remain in the private [`krushi-connect`](https://github.com/vyraentertainment950-del/krushi-connect) repository.
+
+## Website hosting
+
+This repository deploys to GitHub Pages when changes are pushed to `main`. The site is served from the repository root.
+
+## Supabase setup
+
+Without backend settings the site runs in sample-data preview mode. To enable registration, saved marketplace data, and administrator review, set the Supabase project URL and public anon/publishable key in `config.js`. Never put a Supabase service-role key in this website.
+
+Run the database migration from the private app repository before configuring the client. Public signups are pending until an administrator approves them; admin accounts must be promoted manually in Supabase.

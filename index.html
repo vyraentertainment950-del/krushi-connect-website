@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#163b2c" />
+    <meta name="description" content="Connect Karnataka farmers with international produce buyers." />
+    <title>KRUSHI CONNECT — From Karnataka to the world</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="KRUSHI CONNECT home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span>KRUSHI <b>CONNECT</b></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#market" data-t="navMarket">Marketplace</a>
+        <a href="#how" data-t="navHow">How it works</a>
+        <a id="admin-link" href="#admin" hidden data-t="adminNav">Admin</a>
+      </nav>
+      <div class="top-actions">
+        <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">ಕನ್ನಡ</button>
+        <button id="auth-open" class="account-button" type="button" data-t="signIn">Sign in / Register</button>
+        <div id="account-menu" class="account-menu" hidden>
+          <span id="account-name"></span>
+          <a id="admin-account-link" href="#admin" hidden data-t="adminNav">Admin</a>
+          <button id="sign-out" class="quiet-action" type="button" data-t="signOut">Sign out</button>
+        </div>
+        <a class="button button-dark button-small" href="#market" data-t="navExplore">Explore crops <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="live-dot"></span><span data-t="heroEyebrow">KARNATAKA HARVESTS, GLOBAL MARKETS</span></div>
+          <h1 data-t="heroTitle">Good harvests<br />deserve <em>the world.</em></h1>
+          <p data-t="heroText">A trusted connection between Karnataka farmers and international buyers. Find the right crop, quality, quantity, and destination — all in one place.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#market"><span data-t="heroPrimary">Explore the marketplace</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#how"><span data-t="heroSecondary">See how it works</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="trust-row">
+            <span class="avatar-stack" aria-hidden="true"><i>🌱</i><i>🥭</i><i>☕</i></span>
+            <span data-t="trustLine">Rooted in Karnataka. Reaching across borders.</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration of produce from a Karnataka farm">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-leaf leaf-one">⌁</div>
+          <div class="art-leaf leaf-two">⌁</div>
+          <div class="produce-card produce-mango">
+            <span class="produce-emoji">🥭</span>
+            <span><b>Alphonso mango</b><small>Shivamogga · Export grade</small></span>
+          </div>
+          <div class="produce-card produce-coffee">
+            <span class="produce-emoji">☕</span>
+            <span><b>Arabica coffee</b><small>Chikkamagaluru · Grade A</small></span>
+          </div>
+          <div class="art-caption"><span class="caption-dot"></span><span data-t="artCaption">Grown with care. Ready for the world.</span></div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Platform highlights">
+        <div><strong>01</strong><span data-t="statOne">Verified farmer & buyer accounts</span></div>
+        <div><strong>02</strong><span data-t="statTwo">Crop-to-buyer smart matching</span></div>
+        <div><strong>03</strong><span data-t="statThree">Export coordination, start to ship</span></div>
+        <div><strong>ಕನ್ನಡ</strong><span data-t="statFour">Made for Karnataka, in two languages</span></div>
+      </section>
+
+      <section id="market" class="market-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark" data-t="marketEyebrow">THE KRUSHI MARKETPLACE</div>
+            <h2 data-t="marketTitle">Find your next <em>good match.</em></h2>
+            <p data-t="marketText">Browse export-ready produce, explore buyer needs, or see where supply meets demand.</p>
+          </div>
+          <div class="demo-badge"><span aria-hidden="true">✦</span><span data-t="demoBadge">Interactive demo</span></div>
+        </div>
+
+        <div class="market-shell">
+          <div class="market-toolbar">
+            <div class="tabs" role="tablist" aria-label="Marketplace views">
+              <button class="tab active" id="tab-crops" role="tab" aria-selected="true" data-view="crops"><span>🌾</span><span data-t="tabCrops">Available crops</span></button>
+              <button class="tab" id="tab-needs" role="tab" aria-selected="false" data-view="needs"><span>🌍</span><span data-t="tabNeeds">Buyer needs</span></button>
+              <button class="tab" id="tab-matches" role="tab" aria-selected="false" data-view="matches"><span>✦</span><span data-t="tabMatches">Smart matches</span><span class="match-count" id="match-count">0</span></button>
+            </div>
+            <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search crops or countries" data-placeholder="searchPlaceholder" /></label>
+          </div>
+          <div class="filter-row">
+            <span data-t="filterLabel">Filter by</span>
+            <button class="filter-chip active" data-filter="all" type="button" data-t="filterAll">All produce</button>
+            <button class="filter-chip" data-filter="Mango" type="button">Mango</button>
+            <button class="filter-chip" data-filter="Coffee" type="button">Coffee</button>
+            <button class="filter-chip" data-filter="Black pepper" type="button">Black pepper</button>
+            <button class="filter-chip" data-filter="Wheat" type="button">Wheat</button>
+            <button class="filter-chip" data-filter="Rice" type="button">Rice</button>
+            <button class="filter-chip" data-filter="Red chilli" type="button">Chilli</button>
+            <button class="filter-chip" data-filter="Turmeric" type="button">Turmeric</button>
+            <button class="filter-chip" data-filter="Tamarind" type="button">Tamarind</button>
+            <span class="filter-spacer"></span>
+            <button id="add-crop-toggle" class="outline-action" type="button"><span>＋</span><span data-t="addCrop">List your crop</span></button>
+            <button id="add-need-toggle" class="outline-action" type="button"><span>＋</span><span data-t="addNeed">Post a buyer need</span></button>
+          </div>
+          <div id="market-message" class="admin-message" role="status" hidden></div>
+
+          <form id="crop-form" class="inline-form" hidden>
+            <div class="form-intro"><b data-t="cropFormTitle">List export-ready produce</b><span data-t="demoOnly">Demo only — changes stay in this browser.</span></div>
+            <div class="form-grid">
+              <label><span data-t="cropName">Crop name</span><input name="crop" required list="crop-options" placeholder="Mango, rice, wheat…" /></label>
+              <label><span data-t="varietyLabel">Variety</span><input name="variety" placeholder="Sona Masuri" /></label>
+              <label><span data-t="quantityLabel">Quantity (tonnes)</span><input name="quantity" required type="number" min="0.1" step="0.1" /></label>
+              <label><span data-t="qualityLabel">Quality grade</span><input name="quality" required placeholder="Export grade" /></label>
+              <label><span data-t="districtLabel">District</span><input name="district" required placeholder="Shivamogga" /></label>
+              <label><span data-t="priceLabel">Expected price (INR per tonne)</span><input name="price" required type="number" min="0" step="1" /></label>
+              <label><span data-t="harvestLabel">Harvest date</span><input name="harvest_date" type="date" /></label>
+              <label class="wide-field"><span data-t="destinationsLabel">Export destinations (comma separated)</span><input name="destinations" required placeholder="UAE, United Kingdom" /></label>
+              <label data-admin-only hidden><span data-t="farmerOwner">Farmer account</span><select name="farmerId" id="listing-farmer"></select></label>
+            </div>
+            <div class="form-actions"><button class="button button-primary button-small" type="submit" data-t="submitDemo">Add demo crop</button><button class="quiet-action" type="button" data-close-form data-t="cancel">Cancel</button></div>
+          </form>
+
+          <form id="need-form" class="inline-form" hidden>
+            <div class="form-intro"><b data-t="needFormTitle">Post an international buyer need</b><span data-t="demoOnly">Demo only — changes stay in this browser.</span></div>
+            <div class="form-grid">
+              <label><span data-t="cropName">Crop name</span><input name="crop" required list="crop-options" placeholder="Mango, rice, wheat…" /></label>
+              <label><span data-t="quantityLabel">Quantity (tonnes)</span><input name="quantity" required type="number" min="0.1" step="0.1" /></label>
+              <label><span data-t="qualityLabel">Quality grade</span><input name="quality" required placeholder="Export grade" /></label>
+              <label><span data-t="destinationLabel">Destination country</span><input name="destination" required placeholder="UAE" /></label>
+              <label data-admin-only hidden><span data-t="buyerOwner">Buyer account</span><select name="buyerId" id="requirement-buyer"></select></label>
+            </div>
+            <div class="form-actions"><button class="button button-primary button-small" type="submit" data-t="submitNeed">Add demo requirement</button><button class="quiet-action" type="button" data-close-form data-t="cancel">Cancel</button></div>
+          </form>
+
+          <div id="market-list" class="market-grid" aria-live="polite"></div>
+          <div id="empty-state" class="empty-state" hidden><span>🌱</span><b data-t="emptyTitle">No matches found yet</b><p data-t="emptyText">Try another search or add a demo crop or buyer need.</p></div>
+          <div class="demo-note"><span>ⓘ</span><span data-t="demoNote">This is a live preview with sample data. Demo form submissions are temporary and do not reach the KRUSHI CONNECT team.</span></div>
+        </div>
+      </section>
+
+      <section id="admin" class="admin-section" hidden>
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow eyebrow-dark" data-t="adminEyebrow">PRIVATE ADMIN AREA</div>
+            <h2 data-t="adminTitle">Manage registrations &amp; <em>market data.</em></h2>
+            <p data-t="adminText">Only approved administrator accounts can review people and publish crop records.</p>
+          </div>
+          <span class="admin-lock">🔒 <span data-t="adminOnly">Administrator only</span></span>
+        </div>
+        <div class="admin-grid">
+          <article class="admin-card">
+            <div class="admin-card-heading"><h3 data-t="pendingAccounts">Pending registrations</h3><span id="pending-account-count" class="count-pill">0</span></div>
+            <div id="pending-accounts" class="admin-list"></div>
+          </article>
+          <article class="admin-card">
+            <div class="admin-card-heading"><h3 data-t="pendingCrops">Crop listings to review</h3><span id="pending-crop-count" class="count-pill">0</span></div>
+            <div id="pending-crops" class="admin-list"></div>
+          </article>
+        </div>
+        <div id="admin-message" class="admin-message" role="status" hidden></div>
+      </section>
+
+      <section id="how" class="how-section">
+        <div class="how-heading">
+          <div class="eyebrow eyebrow-dark" data-t="howEyebrow">FROM FARM TO FARAWAY</div>
+          <h2 data-t="howTitle">A clearer path to <em>export.</em></h2>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01</span><div class="step-icon">🧑🏽‍🌾</div><h3 data-t="stepOneTitle">Farmers list produce</h3><p data-t="stepOneText">Share crop photos, quality, quantity, harvest date, price and export destinations.</p></article>
+          <article class="step"><span class="step-number">02</span><div class="step-icon">🛒</div><h3 data-t="stepTwoTitle">Buyers post requirements</h3><p data-t="stepTwoText">International buyers share the crops, grades, volumes and countries they need.</p></article>
+          <article class="step"><span class="step-number">03</span><div class="step-icon">✨</div><h3 data-t="stepThreeTitle">KRUSHI finds a fit</h3><p data-t="stepThreeText">Matching considers crop, quality, available quantity and export destination.</p></article>
+          <article class="step"><span class="step-number">04</span><div class="step-icon">🚢</div><h3 data-t="stepFourTitle">Coordinate the export</h3><p data-t="stepFourText">Admins coordinate quotations, samples, quality checks, documents and shipment.</p></article>
+        </div>
+      </section>
+
+      <section class="closing-banner">
+        <div><div class="eyebrow">KRUSHI CONNECT</div><h2 data-t="closingTitle">Your harvest has a world of possibilities.</h2></div>
+        <a class="button button-light" href="#market"><span data-t="closingButton">Explore the demo</span><span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand brand-footer" href="#"><span class="brand-mark">K</span><span>KRUSHI <b>CONNECT</b></span></a>
+      <span data-t="footerText">Connecting Karnataka farms to global tables.</span>
+      <span>© 2026 KRUSHI CONNECT</span>
+    </footer>
+    <datalist id="crop-options">
+      <option value="Mango"></option><option value="Coffee"></option><option value="Black pepper"></option>
+      <option value="Wheat"></option><option value="Rice"></option><option value="Red chilli"></option>
+      <option value="Turmeric"></option><option value="Tamarind"></option><option value="Coconut"></option>
+      <option value="Banana"></option><option value="Cardamom"></option><option value="Arecanut"></option>
+      <option value="Cashew"></option><option value="Onion"></option><option value="Garlic"></option>
+    </datalist>
+    <dialog id="auth-dialog" class="auth-dialog">
+      <form method="dialog" class="dialog-close-row"><button class="dialog-close" aria-label="Close">×</button></form>
+      <div class="eyebrow eyebrow-dark" data-t="accountEyebrow">KRUSHI CONNECT ACCOUNT</div>
+      <h2 id="auth-title" data-t="signInTitle">Sign in or register</h2>
+      <div class="auth-tabs">
+        <button id="auth-tab-login" class="auth-tab active" type="button" data-auth-mode="login" data-t="signInTab">Sign in</button>
+        <button id="auth-tab-register" class="auth-tab" type="button" data-auth-mode="register" data-t="registerTab">Register</button>
+      </div>
+      <form id="auth-form">
+        <div id="registration-fields" hidden>
+          <label><span data-t="accountType">I am a</span><select name="role"><option value="farmer" data-t="farmerOption">Farmer</option><option value="buyer" data-t="buyerOption">Buyer</option></select></label>
+          <label><span data-t="fullName">Full name</span><input name="full_name" autocomplete="name" required /></label>
+          <label><span data-t="mobile">Mobile number with country code</span><input name="mobile" autocomplete="tel" required /></label>
+          <label data-role-fields="farmer"><span data-t="district">District</span><input name="district" autocomplete="address-level2" /></label>
+          <label data-role-fields="farmer"><span data-t="farmDetails">Farm details</span><input name="farm_details" /></label>
+          <label data-role-fields="buyer" hidden><span data-t="company">Company name</span><input name="company_name" autocomplete="organization" /></label>
+          <label data-role-fields="buyer" hidden><span data-t="country">Country</span><input name="country" autocomplete="country-name" /></label>
+        </div>
+        <label><span data-t="emailLabel">Email</span><input name="email" type="email" autocomplete="email" required /></label>
+        <label><span data-t="passwordLabel">Password</span><input name="password" type="password" minlength="8" autocomplete="current-password" required /></label>
+        <p id="auth-message" class="auth-message" role="status"></p>
+        <button id="auth-submit" class="button button-dark auth-submit" type="submit" data-t="signIn">Sign in</button>
+      </form>
+      <p class="auth-footnote" data-t="approvalNote">New accounts are reviewed by the KRUSHI CONNECT admin before marketplace access.</p>
+    </dialog>
+    <script src="./config.js"></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

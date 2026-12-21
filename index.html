@@ -82,7 +82,7 @@
             <h2 data-t="marketTitle">Find your next <em>good match.</em></h2>
             <p data-t="marketText">Browse export-ready produce, explore buyer needs, or see where supply meets demand.</p>
           </div>
-          <div class="demo-badge"><span aria-hidden="true">✦</span><span data-t="demoBadge">Interactive demo</span></div>
+          <div class="demo-badge"><span aria-hidden="true">✦</span><span id="market-status-label" data-t="demoBadge">Sample marketplace</span></div>
         </div>
 
         <div class="market-shell">
@@ -124,7 +124,7 @@
               <label class="wide-field"><span data-t="destinationsLabel">Export destinations (comma separated)</span><input name="destinations" required placeholder="UAE, United Kingdom" /></label>
               <label data-admin-only hidden><span data-t="farmerOwner">Farmer account</span><select name="farmerId" id="listing-farmer"></select></label>
             </div>
-            <div class="form-actions"><button class="button button-primary button-small" type="submit" data-t="submitDemo">Add demo crop</button><button class="quiet-action" type="button" data-close-form data-t="cancel">Cancel</button></div>
+            <div class="form-actions"><button class="button button-primary button-small" type="submit" data-t="submitDemo">Submit crop for review</button><button class="quiet-action" type="button" data-close-form data-t="cancel">Cancel</button></div>
           </form>
 
           <form id="need-form" class="inline-form" hidden>
@@ -136,7 +136,7 @@
               <label><span data-t="destinationLabel">Destination country</span><input name="destination" required placeholder="UAE" /></label>
               <label data-admin-only hidden><span data-t="buyerOwner">Buyer account</span><select name="buyerId" id="requirement-buyer"></select></label>
             </div>
-            <div class="form-actions"><button class="button button-primary button-small" type="submit" data-t="submitNeed">Add demo requirement</button><button class="quiet-action" type="button" data-close-form data-t="cancel">Cancel</button></div>
+            <div class="form-actions"><button class="button button-primary button-small" type="submit" data-t="submitNeed">Post buyer request</button><button class="quiet-action" type="button" data-close-form data-t="cancel">Cancel</button></div>
           </form>
 
           <div id="market-list" class="market-grid" aria-live="polite"></div>

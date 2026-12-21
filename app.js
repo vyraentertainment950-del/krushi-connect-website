@@ -39,7 +39,7 @@ const copy = {
     mobile: 'Mobile number with country code', district: 'District', farmDetails: 'Farm details',
     company: 'Company name', country: 'Country', emailLabel: 'Email', passwordLabel: 'Password',
     approvalNote: 'New accounts are reviewed by the KRUSHI CONNECT admin before marketplace access.',
-    registerAction: 'Create account', connectRequired: 'Website backend is not configured yet. Browse the demo; ask the administrator to connect Supabase for registration and saved data.',
+    registerAction: 'Create account', connectRequired: 'Website backend is not configured yet. Ask the administrator to connect Supabase for registration and saved data.',
     signedOut: 'Signed out.', confirmation: 'Check your email to confirm your account, then sign in.',
     adminEyebrow: 'PRIVATE ADMIN AREA', adminTitle: 'Manage registrations &amp; <em>market data.</em>',
     adminText: 'Only approved administrator accounts can review people and publish crop records.',
@@ -47,6 +47,7 @@ const copy = {
     noPendingAccounts: 'No registrations waiting for review.', noPendingCrops: 'No crop listings waiting for review.',
     farmerOwner: 'Farmer account', buyerOwner: 'Buyer account', approve: 'Approve', reject: 'Reject',
     reviewSaved: 'Review saved.', pendingApproval: 'Your account is pending administrator approval.',
+    listingPending: 'Crop submitted. It will appear after administrator review.',
     heroEyebrow: 'KARNATAKA HARVESTS, GLOBAL MARKETS',
     heroTitle: 'Good harvests<br>deserve <em>the world.</em>',
     heroText: 'A trusted connection between Karnataka farmers and international buyers. Find the right crop, quality, quantity, and destination — all in one place.',
@@ -56,22 +57,23 @@ const copy = {
     statThree: 'Export coordination, start to ship', statFour: 'Made for Karnataka, in two languages',
     marketEyebrow: 'THE KRUSHI MARKETPLACE', marketTitle: 'Find your next <em>good match.</em>',
     marketText: 'Browse export-ready produce, explore buyer needs, or see where supply meets demand.',
-    demoBadge: 'Interactive demo', tabCrops: 'Available crops', tabNeeds: 'Buyer needs', tabMatches: 'Smart matches',
+    demoBadge: 'Sample marketplace', liveBadge: 'Live marketplace',
+    tabCrops: 'Available crops', tabNeeds: 'Buyer needs', tabMatches: 'Smart matches',
     searchPlaceholder: 'Search crops or countries', filterLabel: 'Filter by', filterAll: 'All produce',
     addCrop: 'List your crop', addNeed: 'Post a buyer need',
     cropFormTitle: 'List export-ready produce', needFormTitle: 'Post an international buyer need',
-    demoOnly: 'Demo only — changes stay in this browser.', cropName: 'Crop name',
+    demoOnly: 'Crop listings are checked by an administrator before publication.', cropName: 'Crop name',
     varietyLabel: 'Variety', quantityLabel: 'Quantity (tonnes)', qualityLabel: 'Quality grade', districtLabel: 'District',
     priceLabel: 'Expected price (INR per tonne)', harvestLabel: 'Harvest date',
     destinationsLabel: 'Export destinations (comma separated)', destinationLabel: 'Destination country',
-    submitDemo: 'Add demo crop', submitNeed: 'Add demo requirement', cancel: 'Cancel',
-    emptyTitle: 'No matches found yet', emptyText: 'Try another search or add a demo crop or buyer need.',
+    submitDemo: 'Submit crop for review', submitNeed: 'Post buyer request', cancel: 'Cancel',
+    emptyTitle: 'No matches found yet', emptyText: 'Try another search or adjust your filters.',
     howEyebrow: 'FROM FARM TO FARAWAY', howTitle: 'A clearer path to <em>export.</em>',
     stepOneTitle: 'Farmers list produce', stepOneText: 'Share crop photos, quality, quantity, harvest date, price and export destinations.',
     stepTwoTitle: 'Buyers post requirements', stepTwoText: 'International buyers share the crops, grades, volumes and countries they need.',
     stepThreeTitle: 'KRUSHI finds a fit', stepThreeText: 'Matching considers crop, quality, available quantity and export destination.',
     stepFourTitle: 'Coordinate the export', stepFourText: 'Admins coordinate quotations, samples, quality checks, documents and shipment.',
-    closingTitle: 'Your harvest has a world of possibilities.', closingButton: 'Explore the demo',
+    closingTitle: 'Your harvest has a world of possibilities.', closingButton: 'Browse the marketplace',
     footerText: 'Connecting Karnataka farms to global tables.',
     approved: 'Verified', available: 'Available', requested: 'Requested', match: 'match',
     viewMatch: 'View matching request', requestIntro: 'Request an introduction', notify: 'Demo request noted — contact an administrator to continue.',
@@ -95,6 +97,7 @@ const copy = {
     noPendingAccounts: 'ಪರಿಶೀಲನೆಗೆ ಖಾತೆಗಳಿಲ್ಲ.', noPendingCrops: 'ಪರಿಶೀಲನೆಗೆ ಬೆಳೆಗಳಿಲ್ಲ.',
     farmerOwner: 'ರೈತ ಖಾತೆ', buyerOwner: 'ಖರೀದಿದಾರ ಖಾತೆ', approve: 'ಅನುಮೋದಿಸಿ', reject: 'ತಿರಸ್ಕರಿಸಿ',
     reviewSaved: 'ಪರಿಶೀಲನೆ ಉಳಿಸಲಾಗಿದೆ.', pendingApproval: 'ನಿಮ್ಮ ಖಾತೆ ನಿರ್ವಾಹಕರ ಅನುಮೋದನೆಗೆ ಬಾಕಿಯಿದೆ.',
+    listingPending: 'ಬೆಳೆ ಸಲ್ಲಿಸಲಾಗಿದೆ. ನಿರ್ವಾಹಕರ ಪರಿಶೀಲನೆಯ ನಂತರ ಪ್ರಕಟವಾಗುತ್ತದೆ.',
     heroEyebrow: 'ಕರ್ನಾಟಕದ ಬೆಳೆಗಳು, ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆ',
     heroTitle: 'ಉತ್ತಮ ಫಸಲಿಗೆ<br><em>ಜಗತ್ತಿನ ಮಾರುಕಟ್ಟೆ.</em>',
     heroText: 'ಕರ್ನಾಟಕದ ರೈತರು ಮತ್ತು ಅಂತರರಾಷ್ಟ್ರೀಯ ಖರೀದಿದಾರರನ್ನು ಜೋಡಿಸುವ ವಿಶ್ವಾಸಾರ್ಹ ವೇದಿಕೆ. ಬೆಳೆ, ಗುಣಮಟ್ಟ, ಪ್ರಮಾಣ ಮತ್ತು ಗಮ್ಯಸ್ಥಾನವನ್ನು ಒಂದೇ ಕಡೆ ಹುಡುಕಿ.',
@@ -104,22 +107,23 @@ const copy = {
     statThree: 'ರಫ್ತು ಸಂಯೋಜನೆ, ಆರಂಭದಿಂದ ಸಾಗಣೆವರೆಗೆ', statFour: 'ಕರ್ನಾಟಕಕ್ಕಾಗಿ, ಎರಡು ಭಾಷೆಗಳಲ್ಲಿ',
     marketEyebrow: 'ಕೃಷಿ ಕನೆಕ್ಟ್ ಮಾರುಕಟ್ಟೆ', marketTitle: 'ನಿಮ್ಮ ಮುಂದಿನ <em>ಉತ್ತಮ ಹೊಂದಾಣಿಕೆ.</em>',
     marketText: 'ರಫ್ತಿಗೆ ಸಿದ್ಧ ಬೆಳೆಗಳನ್ನು ನೋಡಿ, ಖರೀದಿ ಬೇಡಿಕೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ, ಪೂರೈಕೆ-ಬೇಡಿಕೆ ಹೊಂದಿಸಿ.',
-    demoBadge: 'ಸಂವಾದಾತ್ಮಕ ಮಾದರಿ', tabCrops: 'ಲಭ್ಯ ಬೆಳೆಗಳು', tabNeeds: 'ಖರೀದಿ ಬೇಡಿಕೆ', tabMatches: 'ಹೊಂದಾಣಿಕೆಗಳು',
+    demoBadge: 'ಮಾದರಿ ಮಾರುಕಟ್ಟೆ', liveBadge: 'ನೇರ ಮಾರುಕಟ್ಟೆ',
+    tabCrops: 'ಲಭ್ಯ ಬೆಳೆಗಳು', tabNeeds: 'ಖರೀದಿ ಬೇಡಿಕೆ', tabMatches: 'ಹೊಂದಾಣಿಕೆಗಳು',
     searchPlaceholder: 'ಬೆಳೆ ಅಥವಾ ದೇಶ ಹುಡುಕಿ', filterLabel: 'ಫಿಲ್ಟರ್', filterAll: 'ಎಲ್ಲ ಬೆಳೆಗಳು',
     addCrop: 'ನಿಮ್ಮ ಬೆಳೆ ಸೇರಿಸಿ', addNeed: 'ಖರೀದಿ ಬೇಡಿಕೆ ಸೇರಿಸಿ',
     cropFormTitle: 'ರಫ್ತು ಬೆಳೆ ಸೇರಿಸಿ', needFormTitle: 'ಅಂತರರಾಷ್ಟ್ರೀಯ ಬೇಡಿಕೆ ಸೇರಿಸಿ',
-    demoOnly: 'ಮಾದರಿ ಮಾತ್ರ — ಬದಲಾವಣೆ ಈ ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಇರುತ್ತದೆ.', cropName: 'ಬೆಳೆ ಹೆಸರು',
+    demoOnly: 'ಪ್ರಕಟಿಸುವ ಮೊದಲು ನಿರ್ವಾಹಕರು ಬೆಳೆ ಪಟ್ಟಿಯನ್ನು ಪರಿಶೀಲಿಸುತ್ತಾರೆ.', cropName: 'ಬೆಳೆ ಹೆಸರು',
     varietyLabel: 'ತಳಿ', quantityLabel: 'ಪ್ರಮಾಣ (ಟನ್)', qualityLabel: 'ಗುಣಮಟ್ಟದ ದರ್ಜೆ', districtLabel: 'ಜಿಲ್ಲೆ',
     priceLabel: 'ನಿರೀಕ್ಷಿತ ಬೆಲೆ (ಟನ್‌ಗೆ INR)', harvestLabel: 'ಕೊಯ್ಲು ದಿನಾಂಕ',
     destinationsLabel: 'ರಫ್ತು ದೇಶಗಳು (ಅಲ್ಪವಿರಾಮದಿಂದ ಬೇರ್ಪಡಿಸಿ)', destinationLabel: 'ಗಮ್ಯ ದೇಶ',
-    submitDemo: 'ಮಾದರಿ ಬೆಳೆ ಸೇರಿಸಿ', submitNeed: 'ಮಾದರಿ ಬೇಡಿಕೆ ಸೇರಿಸಿ', cancel: 'ರದ್ದುಮಾಡಿ',
-    emptyTitle: 'ಇನ್ನೂ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ', emptyText: 'ಮತ್ತೊಂದು ಹುಡುಕಾಟ ಮಾಡಿ ಅಥವಾ ಮಾದರಿ ಬೆಳೆ/ಬೇಡಿಕೆ ಸೇರಿಸಿ.',
+    submitDemo: 'ಪರಿಶೀಲನೆಗೆ ಬೆಳೆ ಸಲ್ಲಿಸಿ', submitNeed: 'ಖರೀದಿ ಬೇಡಿಕೆ ಪ್ರಕಟಿಸಿ', cancel: 'ರದ್ದುಮಾಡಿ',
+    emptyTitle: 'ಇನ್ನೂ ಹೊಂದಾಣಿಕೆಗಳಿಲ್ಲ', emptyText: 'ಮತ್ತೆ ಹುಡುಕಿ ಅಥವಾ ಫಿಲ್ಟರ್ ಬದಲಿಸಿ.',
     howEyebrow: 'ಹೊಲದಿಂದ ದೂರದ ಮಾರುಕಟ್ಟೆಗೆ', howTitle: 'ರಫ್ತಿಗೆ <em>ಸ್ಪಷ್ಟ ದಾರಿ.</em>',
     stepOneTitle: 'ರೈತರು ಬೆಳೆ ಸೇರಿಸುತ್ತಾರೆ', stepOneText: 'ಬೆಳೆ ಚಿತ್ರ, ಗುಣಮಟ್ಟ, ಪ್ರಮಾಣ, ಕೊಯ್ಲು ದಿನಾಂಕ, ಬೆಲೆ ಮತ್ತು ರಫ್ತು ದೇಶಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ.',
     stepTwoTitle: 'ಖರೀದಿದಾರರು ಬೇಡಿಕೆ ನೀಡುತ್ತಾರೆ', stepTwoText: 'ಬೇಕಾದ ಬೆಳೆ, ದರ್ಜೆ, ಪ್ರಮಾಣ ಮತ್ತು ದೇಶವನ್ನು ಅಂತರರಾಷ್ಟ್ರೀಯ ಖರೀದಿದಾರರು ತಿಳಿಸುತ್ತಾರೆ.',
     stepThreeTitle: 'ಹೊಂದಾಣಿಕೆ ಹುಡುಕುವುದು', stepThreeText: 'ಬೆಳೆ, ಗುಣಮಟ್ಟ, ಲಭ್ಯ ಪ್ರಮಾಣ ಮತ್ತು ರಫ್ತು ಗಮ್ಯಸ್ಥಾನವನ್ನು ಹೋಲಿಸಲಾಗುತ್ತದೆ.',
     stepFourTitle: 'ರಫ್ತು ಸಂಯೋಜನೆ', stepFourText: 'ನಿರ್ವಾಹಕರು ದರ, ಮಾದರಿ, ಗುಣಮಟ್ಟ, ದಾಖಲೆ ಮತ್ತು ಸಾಗಣೆಯನ್ನು ಸಂಯೋಜಿಸುತ್ತಾರೆ.',
-    closingTitle: 'ನಿಮ್ಮ ಫಸಲಿಗೆ ಜಗತ್ತಿನಾದ್ಯಂತ ಅವಕಾಶಗಳಿವೆ.', closingButton: 'ಮಾದರಿ ನೋಡಿ',
+    closingTitle: 'ನಿಮ್ಮ ಫಸಲಿಗೆ ಜಗತ್ತಿನಾದ್ಯಂತ ಅವಕಾಶಗಳಿವೆ.', closingButton: 'ಮಾರುಕಟ್ಟೆ ನೋಡಿ',
     footerText: 'ಕರ್ನಾಟಕದ ಹೊಲಗಳನ್ನು ಜಾಗತಿಕ ಮಾರುಕಟ್ಟೆಗೆ ಜೋಡಿಸುತ್ತೇವೆ.',
     approved: 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ', available: 'ಲಭ್ಯ', requested: 'ಬೇಡಿಕೆ', match: 'ಹೊಂದಾಣಿಕೆ',
     viewMatch: 'ಹೊಂದಾಣಿಕೆ ಬೇಡಿಕೆ ನೋಡಿ', requestIntro: 'ಪರಿಚಯಕ್ಕಾಗಿ ವಿನಂತಿಸಿ', notify: 'ಮಾದರಿ ವಿನಂತಿ ದಾಖಲಿಸಲಾಗಿದೆ — ಮುಂದುವರಿಯಲು ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ.',
@@ -296,11 +300,15 @@ async function loadProfile() {
 }
 
 async function loadLiveData() {
-  if (!backendConfigured || !profile || profile.approval_status !== 'approved') return;
+  const canBrowseRequirements = profile?.role === 'farmer'
+    && ['pending', 'approved'].includes(profile.approval_status);
+  if (!backendConfigured || !profile || (profile.approval_status !== 'approved' && !canBrowseRequirements)) return;
   const [listingRows, requirementRows, matchRows] = await Promise.all([
     rest('crop_listings', 'select=*&status=eq.approved&order=created_at.desc'),
     rest('buyer_requirements', 'select=*&status=eq.open&order=created_at.desc'),
-    rest('matching_opportunities', 'select=*&order=match_score.desc'),
+    profile.approval_status === 'approved'
+      ? rest('matching_opportunities', 'select=*&order=match_score.desc')
+      : Promise.resolve([]),
   ]);
   cropsData = listingRows.map(mapListing);
   needsData = requirementRows.map(mapRequirement);
@@ -338,15 +346,22 @@ async function loadLiveData() {
 function setAccountUI() {
   const isSignedIn = Boolean(profile);
   const isAdmin = profile?.role === 'admin' && profile.approval_status === 'approved';
+  const canListCrop = backendConfigured && (
+    (profile?.role === 'farmer' && ['pending', 'approved'].includes(profile.approval_status))
+    || isAdmin
+  );
+  const hasLiveMarketplace = backendConfigured && (
+    profile?.approval_status === 'approved'
+    || (profile?.role === 'farmer' && profile.approval_status === 'pending')
+  );
+  $('#market-status-label').textContent = t(hasLiveMarketplace ? 'liveBadge' : 'demoBadge');
   $('#auth-open').hidden = isSignedIn;
   $('#account-menu').hidden = !isSignedIn;
   $('#account-name').textContent = isSignedIn ? `${profile.full_name} · ${profile.role}` : '';
   $('#admin-link').hidden = !isAdmin;
   $('#admin-account-link').hidden = !isAdmin;
   $('#admin').hidden = !isAdmin;
-  $('#add-crop-toggle').hidden = !backendConfigured || !profile
-    || profile.approval_status !== 'approved'
-    || !['farmer', 'admin'].includes(profile.role);
+  $('#add-crop-toggle').hidden = !canListCrop;
   $('#add-need-toggle').hidden = !backendConfigured || !profile
     || profile.approval_status !== 'approved'
     || !['buyer', 'admin'].includes(profile.role);
@@ -510,9 +525,11 @@ function openAuthDialog(mode = 'login') {
 async function establishSession(value) {
   session = value;
   await loadProfile();
+  activeView = profile?.role === 'farmer' ? 'needs' : 'crops';
   setAccountUI();
   try {
-    if (profile?.approval_status === 'approved') await loadLiveData();
+    if (profile?.approval_status === 'approved'
+      || (profile?.role === 'farmer' && profile.approval_status === 'pending')) await loadLiveData();
     else {
       cropsData = [];
       needsData = [];
@@ -542,7 +559,9 @@ async function bootstrap() {
   if (session) {
     try {
       await loadProfile();
-      if (profile?.approval_status === 'approved') await loadLiveData();
+      activeView = profile?.role === 'farmer' ? 'needs' : 'crops';
+      if (profile?.approval_status === 'approved'
+        || (profile?.role === 'farmer' && profile.approval_status === 'pending')) await loadLiveData();
       else {
         cropsData = [];
         needsData = [];
@@ -703,7 +722,10 @@ $('#crop-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const formElement = event.currentTarget;
   const submitButton = formElement.querySelector('[type="submit"]');
-  if (!backendConfigured || !profile || profile.approval_status !== 'approved') return;
+  const canSubmitCrop = profile?.role === 'farmer'
+    ? ['pending', 'approved'].includes(profile.approval_status)
+    : profile?.role === 'admin' && profile.approval_status === 'approved';
+  if (!backendConfigured || !profile || !canSubmitCrop) return;
   const form = new FormData(formElement);
   const destinations = String(form.get('destinations')).split(',').map((item) => item.trim()).filter(Boolean);
   const quantity = Number(form.get('quantity'));
@@ -756,7 +778,7 @@ $('#crop-form').addEventListener('submit', async (event) => {
       render();
       showAdminMessage(t('reviewSaved'));
     } else {
-      showAdminMessage(t('pendingApproval'));
+      showAdminMessage(t('listingPending'));
     }
   } catch (error) {
     showAdminMessage(error instanceof Error ? error.message : 'Could not save the crop listing.', true);

@@ -10,4 +10,4 @@ In the repository's **Settings → Pages**, set the build and deployment source 
 
 Without backend settings the site runs in sample-data preview mode. To enable registration, saved marketplace data, and administrator review, set the Supabase project URL and public anon/publishable key in `config.js`. Never put a Supabase service-role key in this website.
 
-Run the database migration from the private app repository before configuring the client. Public signups are pending until an administrator approves them; admin accounts must be promoted manually in Supabase.
+Run the database migrations from the private app repository before configuring the client. Farmers can view open buyer needs and submit crop listings as soon as they register; listings stay hidden until an administrator approves them. Buyer accounts must be approved before posting needs. Admin accounts must be promoted manually in Supabase.

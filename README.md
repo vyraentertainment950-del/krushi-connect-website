@@ -4,7 +4,7 @@ Public English/Kannada marketplace website connecting Karnataka farmers and inte
 
 ## Website hosting
 
-This repository deploys to GitHub Pages when changes are pushed to `main`. The site is served from the repository root.
+In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions** once. This repository then deploys to GitHub Pages when changes are pushed to `main`. The site is served from the repository root.
 
 ## Supabase setup
 
